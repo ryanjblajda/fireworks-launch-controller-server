@@ -7,8 +7,9 @@ from threading import Thread, Event, Lock
 
 #sudo -E env PATH=$PATH python fireworks-server.py
 
-var.showStarted = Event()
-var.objectLock = Lock()
+#var.showStarted = Event()
+#var.objectLock = Lock()
+
 countDownThread = Thread(target=countdown.countdownLoop, daemon=True)
 
 if __name__ == '__main__':

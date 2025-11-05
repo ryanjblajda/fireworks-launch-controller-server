@@ -1,3 +1,5 @@
+from threading import Event, Lock
+
 btn1Name = 1
 btn2Name = 2
 btn3Name = 3
@@ -24,8 +26,9 @@ status = {
     'events':   {'content':'Events Registered', 'state':False},
 }
 
-showStarted = None
-objectLock = None
+showStarted = Event()
+
+objectLock = Lock()
 
 currentPayloadKey = 'current_payload'
 currentCountdownKey = 'current_countdown'
