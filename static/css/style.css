@@ -1,0 +1,59 @@
+html {
+    background-color: black;
+    text-align: center;
+}
+
+body {
+    margin: 0px;
+}
+
+h1, h2 {
+    color: white;
+    margin: 0.2em;
+}
+
+button {
+    border: none;
+    border-radius: .25em;
+    padding: .5em;
+    background: rgb(95, 0, 0);
+    font-size: 1.5em;
+    color: white;
+    margin: .5em;
+}
+
+.fire {
+    background: rgb(139, 0, 0);
+}
+
+button:disabled {
+    background: rgba(50, 50, 50, 0.2);
+    color: rgba(255, 255, 255, 0.2)
+}
+
+.pwm {
+    background: rgb(184, 184, 0);
+    color: black;
+}
+
+.separator {
+    min-height: 1em;
+    background-color: darkred;
+    margin: 0.1em;
+    border-radius: .25em;
+}
+
+.label {
+    font-size: 1.25em;
+}
+
+.status {
+    font-size: 1.75em;
+}
+
+.wrapper {
+    border-radius: .25em;
+    margin: .5em .25em;
+    padding: .2em .5em .2em .5em;
+    background-color: rgba(255, 255, 255, 0.7);
+}
