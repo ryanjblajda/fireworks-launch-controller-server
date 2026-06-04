@@ -8,15 +8,27 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
     </head>
     <body>
+        <div id="nav-container">
+            <ul>
+                <a href="/"><li>Show Control</li></a>
+                <a href="/configuration"><li>Show Configuration</li></a>
+            </ul>
+        </div>
+        <div class="separator"></div>
         <div><h1>System Status</h1></div>
         <div id="armed-container"></div>
+        <!--
         <div class="separator"></div>
         <div><h2>Show Mode</h2></div>
         <div class>
             <button id="use-relays-btn" onclick="useRelaysClicked()">Waiting...</button>
         </div>
+        -->
         <div class="separator"></div>
         <div><h2>Show Control</h2></div>
+        <div id="start-show-container">
+            <button onclick="onButtonPressed(1)">Start Show!</button>
+        </div>
         <div id="buttons-container"></div>
     </body>
 </html>
