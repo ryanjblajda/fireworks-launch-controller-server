@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Fireworks Launcher - Configuration</title>
+        <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+    </head>
+    <body>
+        <div id="nav-container">
+            <ul>
+                <a href="/"><li>Show Control</li></a>
+                <a href="/configuration"><li>Show Configuration</li></a>
+            </ul>
+        </div>
+        <div class="separator"></div>
+        <div><h1>Show Configuration</h1></div>
+        <div id="config-container">
+            <div id="payload-count-container" class="wrapper">
+                <div class="label">Payload Count</div>
+                <input type="number" id="payload-count-input" min="1" max="8">
+            </div>
+            <div class="separator"></div>
+            <div><h2>Payload Details</h2></div>
+            <div id="payload-details-container">
+                <template>
+                    <div class="wrapper">
+                        <div id="payload-label" class="label">Payload #</div>
+                        <label class="label" for="payload-name">Payload Name</label>
+                        <input type="text" name="payload-name" class="" placeholder="Payload Name">
+                        <div></div>
+                        <label class="label" for="payload-fire-time">Payload Fire Time (s)</label>
+                        <input type="number" name="payload-fire-time" class="" min="1" max="360">
+                    </div>
+                </template>
+            </div>
+            <div class="separator"></div>
+            <div><h2>Save To File</h2></div>
+            <div class="wrapper">
+                <button id="save-config-btn" onclick="writeConfiguration()">Save Configuration</button>
+            </div>
+        </div>
+    </body>
+</html>
