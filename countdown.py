@@ -1,3 +1,4 @@
+import config
 import var
 import time
 import hardware
@@ -21,22 +22,25 @@ def countdownLoop():
                 currentCountdownValue = var.showStatus[var.currentCountdownKey]
 
             tempCountdownValue = currentCountdownValue - 1
+
             if tempCountdownValue < 0:
-                server.updateButtonLabel(var.showStatus[var.currentPayloadKey], f'Payload {var.showStatus[var.currentPayloadKey]} Complete!')
+                server.updatePayloadStatusLabel(var.showStatus[var.currentPayloadKey], var.payloadFiringCompleteLabel)
                 
                 with var.objectLock:
                     tempNextPayload = var.showStatus[var.currentPayloadKey] + 1
 
-                if tempNextPayload <= var.btn4Name:
-                    hardware.buttonPressed(tempNextPayload, f'Payload {tempNextPayload} Auto-Delivery Firing')
+                if tempNextPayload <= len(var.configuration['payloads']):
+                    hardware.buttonPressed(tempNextPayload, f'Auto-Delivery Firing')
                 else:
                     #reset the show, its complete
-                    var.showStatus[var.currentPayloadKey] = 1
+                    var.showStatus[var.currentPayloadKey] = -1
                     var.showStarted.clear()
+                    server.updateShowStatus()
+                    hardware.resetShow()
             else:
                 with var.objectLock:
                     var.showStatus[var.currentCountdownKey] = tempCountdownValue
-                server.updateButtonLabel(var.showStatus[var.currentPayloadKey], f'Payload {var.showStatus[var.currentPayloadKey]} Time Remaining: {tempCountdownValue}s')
+                server.updatePayloadStatusLabel(var.showStatus[var.currentPayloadKey], f'Time Remaining: {tempCountdownValue}s')
         
         except KeyError as msg:
             print(f'error getting key: {msg}')
