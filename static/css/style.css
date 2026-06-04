@@ -1,6 +1,7 @@
 html {
     background-color: black;
     text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
@@ -12,6 +13,52 @@ h1, h2 {
     margin: 0.2em;
 }
 
+a {
+    color: inherit;            /* Forces the link to use the parent text color */
+    text-decoration: none;     /* Removes the default underline */
+    cursor: pointer;           /* Keeps the hand cursor for usability */
+}
+
+/* Optional: Ensures interactive states don't revert to default blue/purple */
+a:hover, 
+a:focus, 
+a:visited, 
+a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style-type: none;      /* Removes default bullet points */
+    padding: 0;                 /* Clears default padding */
+    margin: .5em .25em;         /* Matches the spacing of .wrapper */
+    display: flex;              /* Activates Flexbox */
+    flex-direction: row;        /* Aligns items horizontally */
+    justify-content: center;    /* Centers the list items horizontally */
+    align-items: center;        /* Centers items vertically */
+    gap: .5em;                  /* Consistent spacing between items */
+}
+
+ul > a {
+    flex: 1 1 50%; /* Each link takes up equal space, but can shrink if needed */
+}
+
+li {
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle dark-mode glass effect */
+    color: white;                               /* Matches heading colors */
+    border: 1px solid rgb(95, 0, 0);            /* Borders match button depth */
+    border-radius: .25em;                       /* Matches standard interface rounding */
+    padding: .5em 1em;                          /* Comfortable padding for touch/readability */
+    font-size: 1.25em;                          /* Matches .label size */
+    transition: background 0.2s ease;           /* Smooth transition for hover states */
+}
+
+/* Optional interactive state if your list items act as links/buttons */
+li:hover {
+    background-color: rgb(95, 0, 0);            /* Flips to button color on hover */
+    cursor: pointer;
+}
+
 button {
     border: none;
     border-radius: .25em;
@@ -20,6 +67,10 @@ button {
     font-size: 1.5em;
     color: white;
     margin: .5em;
+}
+
+button:active {
+    background: rgb(160, 0, 0);
 }
 
 .fire {
@@ -51,9 +102,166 @@ button:disabled {
     font-size: 1.75em;
 }
 
+.payload-label {
+    font-size: 1.75em;
+}
+
+.payload-status {
+    font-size: 1.25em;
+}
+
+
 .wrapper {
     border-radius: .25em;
     margin: .5em .25em;
     padding: .2em .5em .2em .5em;
     background-color: rgba(255, 255, 255, 0.7);
+}
+
+input {
+    margin: .5em;
+}
+
+/* Text, Number, and General Inputs */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    background-color: rgba(255, 255, 255, 0.15); /* Sleek, dark-mode input well */
+    color: white;                                 /* Crisp, readable text */
+    border: 2px solid rgb(95, 0, 0);              /* Deep red border matches buttons */
+    border-radius: .25em;                         /* Keeps the consistent rounding DNA */
+    padding: .5em;                                /* Matches button padding */
+    font-size: 1.25em;                            /* Matches .label size */
+    box-sizing: border-box;                       /* Prevents padding layout breaks */
+    outline: none;                                /* Removes default browser glow */
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Focused State (When clicking/typing into the input) */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    border-color: rgb(184, 184, 0);               /* Glows industrial yellow (.pwm color) */
+    background-color: rgba(255, 255, 255, 0.25);  /* Brightens slightly to show focus */
+}
+
+/* Disabled State */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: rgba(50, 50, 50, 0.2);             /* Exact match to button:disabled */
+    color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(95, 0, 0, 0.2);             /* Mutes the red border */
+    cursor: not-allowed;
+}
+
+/* Custom Styled Checkboxes */
+input[type="checkbox"] {
+    appearance: none;                             /* Strips default browser styling */
+    -webkit-appearance: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgb(95, 0, 0);
+    border-radius: .25em;
+    width: 1.5em;                                 /* Matches text scaling */
+    height: 1.5em;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;                        /* Centers the checkmark */
+    vertical-align: middle;
+    margin: .5em;
+}
+
+/* Checkbox Checked State */
+input[type="checkbox"]:checked {
+    background-color: rgb(139, 0, 0);             /* Turns bright fire red (.fire color) */
+    border-color: rgb(184, 184, 0);               /* Border turns industrial yellow */
+}
+
+/* Creates a clean white checkmark when checked */
+input[type="checkbox"]:checked::before {
+    content: "";
+    width: 0.65em;
+    height: 0.65em;
+    transform: clip-path;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    background-color: white;
+}
+
+/* Text, Number, and General Inputs inside a Wrapper */
+.wrapper input[type="text"],
+.wrapper input[type="number"],
+.wrapper select,
+.wrapper textarea {
+    background-color: rgb(245, 245, 245);       /* Solid, crisp off-white input field */
+    color: black;                               /* Dark text for perfect readability */
+    border: 2px solid rgb(95, 0, 0);            /* Keeping your signature deep red border */
+    border-radius: .25em;                       /* Consistent rounding DNA */
+    padding: .5em;                              
+    font-size: 1.25em;                          
+    box-sizing: border-box;                     
+    outline: none;                              
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Focused State inside a Wrapper */
+.wrapper input[type="text"]:focus,
+.wrapper input[type="number"]:focus,
+.wrapper select:focus,
+.wrapper textarea:focus {
+    border-color: rgb(184, 184, 0);             /* Glows industrial yellow on focus */
+    background-color: white;                    /* Brightens to pure white when active */
+}
+
+/* Disabled State inside a Wrapper */
+.wrapper input:disabled,
+.wrapper select:disabled,
+.wrapper textarea:disabled {
+    background: rgba(200, 200, 200, 0.5);       /* Lighter gray to fit the light wrapper */
+    color: rgba(0, 0, 0, 0.3);                  /* Muted dark text */
+    border-color: rgba(95, 0, 0, 0.2);          
+    cursor: not-allowed;
+}
+
+/* Custom Styled Checkboxes inside a Wrapper */
+.wrapper input[type="checkbox"] {
+    appearance: none;                           
+    -webkit-appearance: none;
+    background-color: rgb(245, 245, 245);       /* Off-white checkbox well */
+    border: 2px solid rgb(95, 0, 0);
+    border-radius: .25em;
+    width: 1.5em;                               
+    height: 1.5em;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;                      
+    vertical-align: middle;
+    margin: .5em;
+}
+
+/* Checkbox Checked State inside a Wrapper */
+.wrapper input[type="checkbox"]:checked {
+    background-color: rgb(139, 0, 0);           /* Snaps to vibrant fire red when checked */
+    border-color: rgb(95, 0, 0);                
+}
+
+/* Creates a clean white checkmark when checked */
+.wrapper input[type="checkbox"]:checked::before {
+    content: "";
+    width: 0.65em;
+    height: 0.65em;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    background-color: white;                    /* White checkmark pops against the fire red */
+}
+
+.hidden {
+    display: none;
+}
+
+.disabled {
+    opacity: 0.4;                 /* Visually dims the container */
+    pointer-events: none;         /* Completely blocks clicks, hovers, and taps */
+    user-select: none;            /* Prevents users from highlighting text inside */
+    cursor: not-allowed;          /* Shows the hardware-style "blocked" cursor */
 }
