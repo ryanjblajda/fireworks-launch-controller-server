@@ -1,0 +1,8 @@
+{
+"payloads": 
+    [
+        {"name": "Silly Firework Name", "fire_time": 40},
+        {"name": "Another Silly Name", "fire_time": 20},
+        {"name": "The Sillyest Name", "fire_time": 50}
+    ]
+}
