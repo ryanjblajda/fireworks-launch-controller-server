@@ -3,17 +3,21 @@ import var
 import hardware
 import payload
 import countdown
+import config
 from threading import Thread, Event, Lock
 
 #sudo -E env PATH=$PATH python fireworks-server.py
-
-#var.showStarted = Event()
-#var.objectLock = Lock()
 
 countDownThread = Thread(target=countdown.countdownLoop, daemon=True)
 
 if __name__ == '__main__':
     try:
+        var.configuration = config.loadConfig()
+        
+        if var.configuration is None:
+            print('error loading configuration, exiting')
+            exit()
+
         payload.configurePayloadMode()
         hardware.initHardware()
                     
