@@ -28,5 +28,6 @@ startShowBtn = 1
 payloadFiringNowLabel = 'Firing Now!'
 payloadFiringCompleteLabel = 'Firing Complete!'
 payloadFiringWaitingLabel = 'Waiting To Fire...'
+payloadFiringCompleteAssumptionLabel = "Firing Complete! (Assumption)"
 
 configuration = {}
