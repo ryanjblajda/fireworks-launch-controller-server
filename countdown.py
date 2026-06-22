@@ -20,8 +20,8 @@ def countdownLoop():
         try:
             with var.objectLock:
                 currentCountdownValue = var.showStatus[var.currentCountdownKey]
-
-            tempCountdownValue = currentCountdownValue - 1
+            #print(f"{type(currentCountdownValue)} ? {currentCountdownValue}")
+            tempCountdownValue = int(currentCountdownValue) - 1
 
             if tempCountdownValue < 0:
                 server.updatePayloadStatusLabel(var.showStatus[var.currentPayloadKey], var.payloadFiringCompleteLabel)
