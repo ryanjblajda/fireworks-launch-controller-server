@@ -21,9 +21,23 @@ def updateConfiguration():
         'payloads': var.configuration['payloads']
     })
 
-def updatePayloadStatusLabel(btn, label):
-    print(f"emit update payload status label: {btn} - {label}")
-    websocket.emit('update_payload_status_label', {"id": btn, "status": label})
+def updatePayloadStatusLabel(targetBtn, label):
+    print(f"emit update payload status label: {targetBtn} - {label}")
+    if var.showStarted.is_set():
+        for btn in range(1, len(var.configuration['payloads']) + 1):
+            if btn < targetBtn:
+                if label.find(var.payloadFiringNowLabel) == -1:
+                    websocket.emit('update_payload_status_label', {"id": btn, "status": var.payloadFiringCompleteLabel})
+                else:
+                    websocket.emit('update_payload_status_label', {"id": btn, "status": var.payloadFiringCompleteAssumptionLabel})
+            elif btn == targetBtn:
+                websocket.emit('update_payload_status_label', {"id": btn, "status": label})
+            elif btn > targetBtn:
+                websocket.emit('update_payload_status_label', {"id": btn, "status": var.payloadFiringWaitingLabel})
+            else:
+                print(f"update payload status: unknown button: {btn}")
+    else:
+        websocket.emit('update_payload_status_label', {"id": targetBtn, "status": label})
 
 def updateShowMode():
     print("emit update show mode")
